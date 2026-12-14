@@ -1,0 +1,49 @@
+name: mc-server                                       # name to start the docker compose via --context
+
+services:
+  mc_db:                                              # name of the Service
+    image: mariadb:11.8                               # image of the Db you want to use check which is stable
+    container_name: mc_db
+    restart: unless-stopped                           # restarts after error until it is stopped or is shutdown
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MC_DB_ROOT_PASSWORD}   # declaring .env variables
+      MARIADB_DATABASE: ${MC_DB_NAME}
+      MARIADB_USER: ${MC_DB_USER}
+      MARIADB_PASSWORD: ${MC_DB_PASSWORD}
+    volumes:
+      - mc_db_daten:/var/lib/mysql                    # creating a volume to store your changes on the server
+    networks:
+      - internal_network                              # creating internal network so the container kann communicate which each other
+
+  mc-server:                                          # 2. service which builds the container from the dockerfile
+    build: .                                          # builds the image from the dockerfile
+    container_name: mc-server                         # container name
+    restart: unless-stopped                           #restarts after error until it is stopped or is shutdown
+    tty: true                                         # creates a virtual environment to keep container alive flag -t for interactive Terminal
+    stdin_open: true                                  # sdtin_open stands for the standard input chanel Flag -i  (--interactive) for docker run.
+    ports:
+      - "8888:25565"                                  # inner standard port for minecraft(25565) gets exposed on 8888 by 8888:25565. so the minecraft server is reachable at server-ip:8888 if you want another port to reach, change 8888 and allow in your firewall by sudo ufw allow xxxx
+    environment:
+      MC_EULA: ${MC_EULA}                             # by setting this variable you agree to the privacy policy and terms of use from Mojang & Microsoft the details in README.md
+      MC_MEMORY: ${MC_MEMORY}                         # setting the memory capacity for the db
+      MC_DIFFICULTY: ${MC_DIFFICULTY}                 # setting the difficulty
+      MC_MAX_PLAYERS: ${MC_MAX_PLAYERS}               # setting the amount of players
+      MC_MOTD: ${MC_MOTD}                             # setting Mod name
+      MC_WHITELIST: ${MC_WHITELIST}                   # allows whitelisted players to join
+    volumes:
+      - mc_daten:/data                                # game play datas
+    depends_on:
+      - mc_db                                         # served by the implemented db , see above
+    networks:
+      - internal_network                              # links to the internal network
+
+volumes:                                              # describes which volumes needs to communicate with each other
+  mc_db_daten:
+    driver: local
+  mc_daten:
+    driver: local
+
+networks:                                             # enables the internal link
+  internal_network:
+    external: true
+  
