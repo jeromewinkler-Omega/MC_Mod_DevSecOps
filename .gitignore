@@ -1,0 +1,20 @@
+#Enviroments & Secrets
+.env
+*.env
+!example.env
+
+# Local Minecraft-Serverdata & Backups
+backup_mc_data/
+world/
+logs/
+*.jar
+functions/
+
+# IDE & Python
+.idea/
+.venv/
+__pycache__/
+*.pyc
+
+.DS_Store
+Thumbs.db
