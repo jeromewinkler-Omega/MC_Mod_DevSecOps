@@ -8,3 +8,4 @@ backup_mc_data
 docs
 *.md
 *.ps1
+server.properties

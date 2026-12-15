@@ -15,18 +15,17 @@ This repository serves strictly as a technical demonstration and educational exa
 
 ## Minecraft Java Server MariaDB via Docker Context
 
-This project deploys a memory-optimized **Minecraft Java MC_Mod_DevSecOps** paired with a **MariaDB** database onto a remote Server using Nginxs as a high-performance, open-source HTTP web server, **Docker Compose** with **Docker Context**.
-All containers, world volumes, and internal networks are orchestrated directly from a local Windows PowerShell environment over SSH without copying configuration files to the VPS.
+A containerized **Minecraft Java Edition Server** deployed remotely to a Linux VPS via **Docker Compose** and **Docker Context** (`V-Server`). All containers and persistent world volumes (`mc_data`) are orchestrated directly from a local Windows PowerShell environment over SSH without manually copying configuration files to the server.
 
 ## Table of Contents
 - [Prerequisites](#prerequisites)
 - [Features](#features)
 - [Quickstart](#quickstart)
-- [Usage & Operations](#usage--operations)
+- [Usage](#usage--operations)
 - [Additional Documentation](#additional-documentation)
 - [References & Knowledge Sources](#references--knowledge-sources)
 
-
+---
 ## Prerequisites
 To clone and deploy this repository, you need:
 - **Git** installed locally to clone the repository.
@@ -34,37 +33,112 @@ To clone and deploy this repository, you need:
 - **SSH access** to a Linux VPS running **Docker Engine** with at least **2.5–3 GB of free RAM** (configured for `MEMORY: 2G` ).
 - **VS-Code / PyCharm / PowerShell** (Windows) or a compatible terminal.
 
-
-
-
+---
 ## Features
 - **Remote Deployment (`-c V-Server`):** Runs `Docker-compose.yaml` locally against the remote VM Docker daemon over SSH—no manual file transfers required.
 - **Memory-Optimized (`2G` + Aikar's Flags):** Tuned especially for a VM with less than ~3GB free RAM alongside existing containers.
 - **Plugin-Ready MariaDB (`mc_db`):** Provides an isolated relational database on `internal_network` for server plugins.
 - **(`.gitignore` & `.dockerignore`):** Keeps `.jar` and `.env` secrets out of Git and Docker contexts.
-
+---
 ## Quickstart
 Follow these steps to launch the server (see **[docs/01_Setup.md](./docs/01_Setup.md)** for full details):
 
+---
 1. **Clone the repository** locally and open it in PyCharm or PowerShell.
-1. **Generate `.gitignore`**.
-1. **Create `.dockerignore`** to exclude `.venv`, `.git`, `.env`, `docs`, `static`.
-1. **Download the official** [minecraft_server.26.4](https://www.minecraft.net/de-de/download/server)
-1. **Copy `example.env` to `.env`** in the root directory and configure `MEMORY=2G`, `EULA=TRUE`, and database passwords.
-1. **Verify your remote Docker Context** (`V-Server`) and ensure `internal_network` exists on the VPS.
-1. **Deploy the stack** from PowerShell: `docker -c V-Server compose -f Docker-compose.yaml up -d`.
-1. **Check internal network**
-1. **Open TCP port `8888`** in the VM ufw firewall (`sudo ufw allow 8888/tcp`).
-1. **Monitor startup logs** (`docker -c V-Server compose logs mc-server`) , then connect via `<V_SERVER_IP>:8888`.
-1. **Check if it works ** `pip install mcstatus` , `python -m mcstatus YourIP:8888`
+```powershell
+git clone <YOUR_REPOSITORY_URL>
+cd MC_Mod_DevSecOps
+Copy-Item example.env .env
+```
+---
+2. **Generate `.gitignore`**.
+```
+.env
+*.env
+!example.env
+server.properties
+backup_mc_data/
+world/
+logs/
+*.jar
+functions/
+.idea/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+```
+---
+3. **Create `.dockerignore`** to exclude `.venv`, `.git`, `.env`, `docs`, .
+```dockerignore
+.git
+.gitignore
+.dockerignore
+.idea
+.venv
+.env
+backup_mc_data
+docs
+*.md
+*.ps1
+server.properties
+```
+---
+4. **Download the official** [minecraft_server.26.4](https://www.minecraft.net/de-de/download/server)
+---
+5. **Copy `example.env` to `.env`** in the root directory and configure `MEMORY=2G`, `EULA=TRUE`, and database passwords.
+```env
+MC_EULA=true
+MC_MEMORY=2G
+MC_MAX_PLAYERS=1
+MC_MOTD=Your-Mod-Name
+```
+---
+6. **Open TCP port `8888`** in the VM ufw firewall .
+```bash
+sudo ufw allow 8888/tcp
+sudo ufw status
+```
+---
+7. **Deploy the stack** from PowerShell: 
+```powerShell
+docker -c V-Server compose -f Docker-compose.yaml up -d --build
+```
+---
+8. **Verify Startup & Connect**
+Check the container status, watch the startup logs until and test reachability:
+```
+docker -c V-Server compose ps
+```
+```
+docker -c V-Server compose logs mc-server
+```
+to verify if the connection is established you can use the script from https://github.com/py-mine/mcstatus 
+```
+pip install mcstatus 
+```
+```
+python -m mcstatus YourIP:8888
+```
 
-## Usage & Operations
+9. **change the server.properties** as you wish for your own MOD.
+
+copy the server.properties to your Top level and open it.
+```
+docker -c V-Server compose cp mc-server:/data/server.properties .\server.properties
+```
+
+10. **start the script** [change.ps1](./docs/02_Usage.md/#4-change-your-serverproperties) from the top level directory 
+follow the steps mentioned in the 02_Usage.md.
+---
+## Usage
 Docker Context is reachable and executed from PowerShell using your `-c V-Server` flag:
 
 change in your directory
 
 ```powershell
-# Check status of 'minecraft' and 'mc_db'
+# Check status of 'minecraft' 
 docker -c V-Server compose ps
 
 # Stream live Minecraft server logs
@@ -73,14 +147,20 @@ docker -c V-Server compose logs -f mc-server
 
 For live console access (`/op`, `/whitelist`), world backups see **[docs/02_Usage.md](./docs/02_Usage.md)**. For full command tables, see **[docs/03_Commands.md](./docs/03_Commands.md)**.
 
+---
 ## Additional Documentation
-- **[01_Setup.md](01_Setup.md)** – Installation guide, `.env` template, `Docker-compose.yaml`, and firewall rules.
+- **[01_Setup.md](docs/01_Setup.md)** – Installation guide, `.env` template, `Docker-compose.yaml`, and firewall rules.
 - **[02_Usage.md](./docs/02_Usage.md)** – Live console access, world/database backups, updates, and crash recovery tests.
 - **[03_Commands.md](./docs/03_Commands.md)** – Tabular reference for PowerShell (`-c V-Server`) and Linux UFW commands.
-- **[04_Architecture.md](./docs/04_Architecture.md)** – Technical breakdown of `itzg/minecraft-server`, 2 GB RAM sizing, and MariaDB vs. MySQL.
-- **[05_Checklist.md](./docs/06_Checklist.md)** – Developer-Academie Checklist 
+- **[04_Checklist.md](./docs/04_Checklist.md)** – Developer-Academie Checklist 
 
-# References & Knowledge Sources
+
+
+### RAM Budgeting on a Multi-Stack VPS (2.9 GB Free RAM)
+Java Virtual Machines (JVMs) allocate heap memory (`MEMORY: 2G`) plus native metaspace, thread stacks, and overhead (~300–500 MB). On a host with **2.9 GB free RAM** :
+
+
+## References & Knowledge Sources
 
 - **Official Minecraft Server & Usage Guidelines:**
   - [Minecraft Java Edition Server Download](https://www.minecraft.net/de-de/download/server) – Official source for the `server.jar` binary (fetched during the Docker image build) and EULA terms.
@@ -102,10 +182,6 @@ For live console access (`/op`, `/whitelist`), world backups see **[docs/02_Usag
 
 ---
 
-## Legal Notice & Disclaimer
 
-This repository serves strictly as a technical demonstration and educational example of how to operate a containerized Minecraft server using Docker and Docker Compose.
 
-* **No Software Redistribution:** This project does not include or redistribute the official `server.jar` from Mojang/Microsoft, nor any modified game or server files. The server binary is downloaded directly from Mojang's official servers during the image build.
-* **User Responsibility & EULA Agreement:** By setting `MC_EULA=true` in the `.env` file, the operator of the container explicitly agrees, on their own responsibility, to the [Minecraft EULA](https://minecraft.net), the Microsoft Services Agreement, and the Microsoft Privacy Statement.
-* **Trademarks & Ownership:** *Minecraft* is a trademark of Mojang AB / Microsoft Corporation. This project is not affiliated with, endorsed, or sponsored by Mojang AB or Microsoft. All intellectual property rights to the Minecraft server software remain exclusively with Mojang AB and Microsoft.
+
