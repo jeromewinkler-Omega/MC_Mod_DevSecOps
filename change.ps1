@@ -1,5 +1,5 @@
-$from = Read-Host "What do you want to change? from: (e.g. difficulty=easy)"
-$into  = Read-Host "into ? (e.g. difficulty=hard)"
+$from = Read-Host "What do you want to change? from: (e.g. difficulty=hard)"
+$into  = Read-Host "into ? (e.g. difficulty=easy)"
 
 docker -c V-Server exec mc-server sed -i "s|${from}|${into}|" /data/server.properties
 
