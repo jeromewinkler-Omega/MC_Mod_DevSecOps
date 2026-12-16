@@ -3,21 +3,41 @@ sidebar_position: 1
 ---
 # 01 – Installation & Setup Guide
 
-## 1. Repository Hygiene (`.gitignore` & `.dockerignore`)
+## 1. Repository routine  (`.gitignore` & `.dockerignore`)
 When initialized in PyCharm, `.venv/` and `main.py` exist locally. Exclude them from version control and Docker contexts:
 
-1. **Create `.gitignore`:** Generate via [gitignore.io](https://toptal.com) using presets `Python`, `PyCharm`, `Docker`, and `dotenv`. Ensure `.env` is listed.
+1. **Generate `.gitignore`:**  Ensure `.env`, `*.jar` are listed.
+```
+.env
+*.env
+!example.env
+server.properties
+backup_mc_data/
+world/
+logs/
+*.jar
+functions/
+.idea/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+```
+
 2. **Create `.dockerignore`:**
 ```text
-.venv
 .git
 .gitignore
+.dockerignore
 .idea
-__pycache__
+.venv
+.env
+backup_mc_data
 docs
-static
-main.py
 *.md
+*.ps1
+server.properties
 ```
 
 ## 2. Environment Variables (`.env`)
@@ -25,7 +45,7 @@ Create a `.env` file in the root directory. Docker Compose interpolates these va
 
 ```env
 # Minecraft Server Configuration
-MC_EULA=TRUE
+MC_EULA=true
 MC_MEMORY=2G
 MC_MAX_PLAYERS=1
 MC_MOTD=DevSecOps 

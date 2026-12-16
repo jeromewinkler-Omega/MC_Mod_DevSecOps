@@ -62,7 +62,7 @@ docker -c V-Server compose up -d --build
 *(Note: Do **not** use `docker compose down -v` when updating, as the `-v` flag deletes your persistent `mc_data`.
 
 ## 4. change your server.properties
-1. **User Input:** Prompts you for the exact string you want to replace (e.g., `difficulty=easy`) and the new target value (e.g., `difficulty=hard`).
+1. **User Input:** Prompts you for the exact string you want to replace (e.g., `difficulty=hard`) and the new target value (e.g., `difficulty=easy`).
 2. **In-Place Edit:** Connects to the remote Docker context (`V-Server`) and uses `sed` inside the `mc-server` container to overwrite the matching line in `/data/server.properties`.
 3. **Verification:** Runs `grep` on the configuration file to output the updated line in your console, confirming the change was applied.
 4. **Optional Restart:** Asks if you want to immediately restart the `mc-server` container so the new settings take effect. 
@@ -93,7 +93,7 @@ docker -c V-Server cp mc-server:/data/server.properties .\server.properties
 
 
 ## 5. Verifying Self-Healing (`restart: unless-stopped`)
-To confirm both containers recover automatically from runtime crashes while preserving world and database volumes:
+To confirm the container recovers automatically from runtime crashes while preserving world and database volumes:
 
 1. **Trigger a graceful shutdown inside `mc-server` (`SIGTERM` to Java PID 1):**
 ```powershell

@@ -51,39 +51,11 @@ cd MC_Mod_DevSecOps
 Copy-Item example.env .env
 ```
 ---
-2. **Generate `.gitignore`**.
-```
-.env
-*.env
-!example.env
-server.properties
-backup_mc_data/
-world/
-logs/
-*.jar
-functions/
-.idea/
-.venv/
-__pycache__/
-*.pyc
-.DS_Store
-Thumbs.db
-```
+2. **Generate `.gitignore`**. Ensure `.env`, `*.jar` are listed.
+[01_Setup](./docs/01_Setup#1-repository-routine-gitignore--dockerignore)
 ---
 3. **Create `.dockerignore`** to exclude `.venv`, `.git`, `.env`, `docs`, .
-```dockerignore
-.git
-.gitignore
-.dockerignore
-.idea
-.venv
-.env
-backup_mc_data
-docs
-*.md
-*.ps1
-server.properties
-```
+[01_Setup](./docs/01_Setup#1-repository-routine-gitignore--dockerignore)
 ---
 4. **Download the official** [minecraft_server.26.4](https://www.minecraft.net/de-de/download/server)
 ---
@@ -94,6 +66,9 @@ MC_MEMORY=2G
 MC_MAX_PLAYERS=1
 MC_MOTD=Your-Mod-Name
 ```
+
+8. **Copy docker-compose.yaml** from [01_Setup](./docs/01_Setup.md)
+
 ---
 6. **Open TCP port `8888`** in the VM ufw firewall .
 ```bash
@@ -129,8 +104,8 @@ copy the server.properties to your Top level and open it.
 docker -c V-Server compose cp mc-server:/data/server.properties .\server.properties
 ```
 
-10. **start the script** [change.ps1](./docs/02_Usage.md/#4-change-your-serverproperties) from the top level directory 
-follow the steps mentioned in the 02_Usage.md.
+10. **start the script** `change.ps1` from the top level directory 
+follow the steps mentioned in the [02_Usage.md](./docs/02_Usage.md) .
 ---
 ## Usage
 Docker Context is reachable and executed from PowerShell using your `-c V-Server` flag:
@@ -145,7 +120,7 @@ docker -c V-Server compose ps
 docker -c V-Server compose logs -f mc-server
 ```
 
-For live console access (`/op`, `/whitelist`), world backups see **[docs/02_Usage.md](./docs/02_Usage.md)**. For full command tables, see **[docs/03_Commands.md](./docs/03_Commands.md)**.
+For live console access (`/op`, `/whitelist`), world backups see **[02_Usage.md](./docs/02_Usage.md)**. For full command tables, see **[docs/03_Commands.md](./docs/03_Commands.md)**.
 
 ---
 ## Additional Documentation
