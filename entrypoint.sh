@@ -11,13 +11,9 @@ EOF
 if [ -f /data/server.properties ]; then
   # delete former lines
   sed -i '/^motd=/d' /data/server.properties
-  sed -i '/^view-distance=/d' /data/server.properties
-  sed -i '/^simulation-view-distance=/d' /data/server.properties
 
   # append new lines
   echo "motd=${MC_MOTD}" >> /data/server.properties
-  echo "view-distance=9" >> /data/server.properties
-  echo "simulation-view-distance=9" >> /data/server.properties
 
 fi
 
