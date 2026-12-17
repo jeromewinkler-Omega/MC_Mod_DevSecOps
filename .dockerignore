@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+.idea
+.venv
+.env
+backup_mc_data
+docs
+*.md
+*.ps1
+server.properties
