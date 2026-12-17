@@ -3,8 +3,8 @@ set -e # stops script when failure occurs and raises exit code
 
 # hint to the eula private policy and terms from Mojang and Microsoft
 cat <<EOF > /data/eula.txt
-# By changing the setting below to TRUE you are indicating your agreement to our EULA (https://aka.ms).
-eula=${MC_EULA:-true}
+# By changing the setting in .env to TRUE you are indicating your agreement to our EULA (https://aka.ms).
+eula=${MC_EULA}
 EOF
 
 # changing predefined server.properties

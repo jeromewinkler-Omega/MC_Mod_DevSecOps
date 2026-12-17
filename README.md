@@ -41,33 +41,37 @@ To clone and deploy this repository, you need:
 - **(`.gitignore` & `.dockerignore`):** Keeps `.jar` and `.env` secrets out of Git and Docker contexts.
 ---
 ## Quickstart
-Follow these steps to launch the server (see **[docs/01_Setup.md](./docs/01_Setup.md)** for full details):
+Follow these steps to launch the server
 
 ---
-1. **Clone the repository** locally and open it in PyCharm or PowerShell.
+1. **Clone the repository** locally and open it in PowerShell.
 ```powershell
 git clone <YOUR_REPOSITORY_URL>
 cd MC_Mod_DevSecOps
 Copy-Item example.env .env
 ```
+for Mac/Linux systems use: 
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd MC_Mod_DevSecOps
+cp example.env .env
+```
+
 ---
-2. **Generate `.gitignore`**. Ensure `.env`, `*.jar` are listed.
-[01_Setup](./docs/01_Setup#1-repository-routine-gitignore--dockerignore)
+2. **If necessary change the `.gitignore`** but ensure `.env`, `*.jar` are listed.
 ---
-3. **Create `.dockerignore`** to exclude `.venv`, `.git`, `.env`, `docs`, .
-[01_Setup](./docs/01_Setup#1-repository-routine-gitignore--dockerignore)
 ---
-4. **Download the official** [minecraft_server.26.4](https://www.minecraft.net/de-de/download/server)
+3. **Download the official** [minecraft_server.26.4](https://www.minecraft.net/de-de/download/server)
 ---
-5. **Copy `example.env` to `.env`** in the root directory and configure `MEMORY=2G`, `EULA=TRUE`, and database passwords.
+4. **Copy `example.env` to `.env`** in the root directory and configure `MEMORY=2G`, read the [Minecraft End User License Agreement (EULA)](https://www.minecraft.net/en-us/usage-guidelines) and if you agree set `EULA=TRUE`.
+
 ```env
-MC_EULA=true
+MC_EULA=false
 MC_MEMORY=2G
 MC_MAX_PLAYERS=1
 MC_MOTD=Your-Mod-Name
+PORT=8888
 ```
-
-8. **Copy docker-compose.yaml** from [01_Setup](./docs/01_Setup.md)
 
 ---
 6. **Open TCP port `8888`** in the VM ufw firewall .
@@ -77,7 +81,7 @@ sudo ufw status
 ```
 ---
 7. **Deploy the stack** from PowerShell: 
-```powerShell
+```
 docker -c V-Server compose -f Docker-compose.yaml up -d --build
 ```
 ---
@@ -91,7 +95,7 @@ docker -c V-Server compose logs mc-server
 ```
 to verify if the connection is established you can use the script from https://github.com/py-mine/mcstatus 
 ```
-pip install mcstatus 
+python -m pip install mcstatus 
 ```
 ```
 python -m mcstatus YourIP:8888
@@ -101,11 +105,19 @@ python -m mcstatus YourIP:8888
 
 copy the server.properties to your Top level and open it.
 ```
-docker -c V-Server compose cp mc-server:/data/server.properties .\server.properties
+docker -c V-Server compose cp mc-server:/data/server.properties ./server.properties
+```
+change or add properties for your MOD and copy the now updated to your /data/server.properties and restart the container to apply the changes.
+
+```
+docker -c V-Server compose cp mc-server:/data/server.properties ./server.properties
+docker -c V-Server compose restart mc-server
+
 ```
 
-10. **start the script** `change.ps1` from the top level directory 
-follow the steps mentioned in the [02_Usage.md](./docs/02_Usage.md) .
+
+10. **Powershell user can start the script** `change.ps1` from the top level directory 
+follow the steps mentioned in the [Usage.md](./docs/Usage.md) .
 ---
 ## Usage
 Docker Context is reachable and executed from PowerShell using your `-c V-Server` flag:
@@ -120,14 +132,13 @@ docker -c V-Server compose ps
 docker -c V-Server compose logs -f mc-server
 ```
 
-For live console access (`/op`, `/whitelist`), world backups see **[02_Usage.md](./docs/02_Usage.md)**. For full command tables, see **[docs/03_Commands.md](./docs/03_Commands.md)**.
+For live console access (`/op`, `/whitelist`), world backups see **[Usage.md](./docs/Usage.md)**. For full command tables, see **[docs/Commands.md](./docs/03_Commands.md)**.
 
 ---
 ## Additional Documentation
-- **[01_Setup.md](docs/01_Setup.md)** – Installation guide, `.env` template, `Docker-compose.yaml`, and firewall rules.
-- **[02_Usage.md](./docs/02_Usage.md)** – Live console access, world/database backups, updates, and crash recovery tests.
-- **[03_Commands.md](./docs/03_Commands.md)** – Tabular reference for PowerShell (`-c V-Server`) and Linux UFW commands.
-- **[04_Checklist.md](./docs/04_Checklist.md)** – Developer-Academie Checklist 
+- **[Usage.md](./docs/Usage.md)** – Live console access, world/database backups, updates, and crash recovery tests.
+- **[Commands.md](./docs/Commands.md)** – Tabular reference for PowerShell (`-c V-Server`) and Linux UFW commands.
+- **[Checklist.md](./docs/Checklist.md)** – Developer-Academie Checklist 
 
 
 
@@ -152,7 +163,7 @@ Java Virtual Machines (JVMs) allocate heap memory (`MEMORY: 2G`) plus native met
 - **Java Runtime & Container Infrastructure:**
   - [Wikipedia – OpenJDK Builds](https://en.wikipedia.org/wiki/OpenJDK#OpenJDK_builds) – Overview of open-source OpenJDK distributions (e.g., Eclipse Temurin) used as the base runtime in the `Dockerfile`.
   - [Docker Hub – MariaDB Official Image](https://docker.com) – Environment variables (`MARIADB_*`) and persistent `/var/lib/mysql` volume storage.
-  - [Docker Docs – Docker Context](https://docker.com) – Remote SSH deployment and management (`docker --context V-Server`) directly from a local workstation.
+  - [Docker Docs – Docker Context](https://docker.com) – Remote SSH deployment and management (`docker --c V-Server`) directly from a local workstation.
   - [LinuxServer.io – Container & Compose Patterns](https://docs.linuxserver.io/images/docker-luanti/#docker-compose-recommended-click-here-for-more-info) – Reference for clean Docker Compose service structure, volume mapping, and restart policies.
 
 ---

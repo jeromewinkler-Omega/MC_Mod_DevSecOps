@@ -123,6 +123,11 @@ docker -c V-Server exec mc-server kill -15 1
 ```powershell
 docker -c V-Server inspect -f "{{.Name}} -> Status: {{.State.Status}} | Restarts: {{.RestartCount}}" mc-server 
 ```
+
+for Mac/Linux
+```bash
+MSYS_NO_PATHCONV=1 docker -c V-Server inspect -f "{{.Name}} -> Status: {{.State.Status}} | Restarts: {{.RestartCount}}" mc-server 
+```
    
    *(Expected result: the containers report `Status: running` and `Restarts: >=1 ` 
 

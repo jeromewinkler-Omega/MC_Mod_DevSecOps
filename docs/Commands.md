@@ -21,7 +21,7 @@ sidebar_position: 3
 | **MineCraft Status via mcstatus**| `python -m mcstatus ServerIP:Port`|
 | **Connecting Pycharm consol with Live consol**| `docker -c V-Server compose attach mc-server` |
 | **Inspect running processes inside container**| `docker -c V-Server compose exec mc-server ps aux`|
-| **copy server.properties to local directory**| `docker -c V-Server compose cp mc-server:/data/server.properties .\server.properties`|
+| **copy server.properties to local directory**| `docker -c V-Server compose cp mc-server:/data/server.properties ./server.properties`|
 | **restart server**| `docker -c V-Server compose restart mc-server`|
 | **create function for Operator && White-list**| `docker -c V-Server compose exec mc-server sh -c "echo '--- OPS ---' && cat /data/ops.json && echo '--- WHITELIST ---' && cat /data/whitelist.json"`|
 
@@ -36,4 +36,5 @@ sidebar_position: 3
 | **Check host free RAM** | `free -h` | Confirms available system memory before adjusting `MC_MEMORY`. |
 | **Container-files & logs**| `sudo ls -la /var/lib/docker/containers/`| Shows existing container and their logs|
 | **Persistant world data**| `sudo ls -la /var/lib/docker/volumes/mc-server_mc_daten/_data`| Shows saved world data| 
-
+|**create function for Operator && White-list**|`MSYS_NO_PATHCONV=1 docker -c V-Server compose exec mc-server sh -c "echo '--- OPS ---' && cat /data/ops.json && echo '--- WHITELIST ---' && cat /data/whitelist.json"
+`|
