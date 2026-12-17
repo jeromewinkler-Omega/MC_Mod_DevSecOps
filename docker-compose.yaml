@@ -10,7 +10,7 @@ services:
     ports:
       - "${PORT}:25565"
     environment:
-      MC_EULA: ${MC_EULA}
+      MC_EULA: ${MC_EULA:-false}
       MC_MEMORY: ${MC_MEMORY:-2G}
       MC_MOTD: ${MC_MOTD}
 

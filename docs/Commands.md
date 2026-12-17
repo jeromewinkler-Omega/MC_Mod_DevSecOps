@@ -36,5 +36,4 @@ sidebar_position: 3
 | **Check host free RAM** | `free -h` | Confirms available system memory before adjusting `MC_MEMORY`. |
 | **Container-files & logs**| `sudo ls -la /var/lib/docker/containers/`| Shows existing container and their logs|
 | **Persistant world data**| `sudo ls -la /var/lib/docker/volumes/mc-server_mc_daten/_data`| Shows saved world data| 
-|**create function for Operator && White-list**|`MSYS_NO_PATHCONV=1 docker -c V-Server compose exec mc-server sh -c "echo '--- OPS ---' && cat /data/ops.json && echo '--- WHITELIST ---' && cat /data/whitelist.json"
-`|
+|**create function for Operator && White-list**|`MSYS_NO_PATHCONV=1 docker -c V-Server compose exec mc-server sh -c "echo '--- OPS ---' && cat /data/ops.json && echo '--- WHITELIST ---' && cat /data/whitelist.json"`|

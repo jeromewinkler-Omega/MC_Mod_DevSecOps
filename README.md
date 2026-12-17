@@ -59,7 +59,7 @@ cp example.env .env
 
 ---
 2. **If necessary change the `.gitignore`** but ensure `.env`, `*.jar` are listed.
----
+
 ---
 3. **Download the official** [minecraft_server.26.4](https://www.minecraft.net/de-de/download/server)
 ---
