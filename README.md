@@ -115,7 +115,6 @@ docker -c V-Server compose restart mc-server
 
 ```
 
-
 10. **Powershell user can start the script** `change.ps1` from the top level directory 
 follow the steps mentioned in the [Usage.md](./docs/Usage.md) .
 ---
